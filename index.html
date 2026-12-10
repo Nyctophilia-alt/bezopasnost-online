@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101715">
   <meta name="description" content="Учебный путеводитель по безопасности в информационном пространстве: девять тем, практические правила и итоговый тест.">
-  <title>В сети — с умом | Цифровая безопасность</title>
+  <title>Рабочая тетрадь «Безопасность в информационной безопасности»</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--bg:#101715;--bg2:#151e1b;--panel:#1a2420;--panel2:#202c26;--ink:#edf0e8;--muted:#a2ada4;--dim:#68756d;--line:rgba(232,239,229,.13);--accent:#c5ef70;--accent-dark:#8fab4d;--serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope',Arial,sans-serif;--mono:'DM Mono',monospace;--wrap:1220px}
@@ -21,14 +21,73 @@
 
 .help-contacts a{color:inherit;text-decoration:underline;text-decoration-color:rgba(197,239,112,.35);text-underline-offset:3px}.help-contacts a:hover{color:var(--accent)}
 
-  </style>
+  
+/* Workbook title and sequential module flow */
+.hero h1{font-size:clamp(54px,7vw,92px);line-height:.96;letter-spacing:-.07em}
+.topic-index.topic-step{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:20px 22px;background:var(--panel);border:1px solid rgba(197,239,112,.2);border-left:2px solid var(--accent)}
+.topic-step-kicker{font:9px var(--mono);letter-spacing:.11em;color:var(--accent)}
+.topic-index.topic-step strong{font:500 20px var(--serif);color:var(--ink)}
+.topic-index.topic-step strong span{color:var(--accent)}
+.topic-index.topic-step>span:last-child{font-size:11px;color:var(--muted)}
+.topic[hidden],.rules-section[hidden],.quiz-section[hidden],.closing-section[hidden]{display:none!important}
+.topic-status{font:9px var(--mono);letter-spacing:.08em;color:var(--accent);white-space:nowrap}
+.module-quiz{margin-top:38px;padding:24px 25px;background:#1a2420;border:1px solid rgba(197,239,112,.22);border-top:2px solid var(--accent)}
+.module-quiz-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}
+.module-quiz-head h4{font:500 25px var(--serif);margin:7px 0 4px}
+.module-quiz-head p{font-size:11px;color:var(--muted);margin:0;line-height:1.55}
+.module-quiz-count{font:9px var(--mono);color:var(--accent);border:1px solid rgba(197,239,112,.28);padding:6px 8px;white-space:nowrap}
+.module-question{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 14px;min-width:0}
+.module-question legend{display:flex;gap:12px;align-items:flex-start;width:100%;font-size:13px;font-weight:600;line-height:1.5;padding:0 0 11px}
+.mq-number{color:var(--accent);font:10px var(--mono);padding-top:2px}
+.module-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.module-option{display:grid;grid-template-columns:16px 20px 1fr;align-items:start;gap:8px;padding:10px 11px;background:#202c26;border:1px solid rgba(232,239,229,.07);cursor:pointer;transition:border-color .15s,background .15s}
+.module-option:hover{border-color:rgba(197,239,112,.42)}
+.module-option input{appearance:none;width:14px;height:14px;border:1px solid #748177;border-radius:50%;margin:2px 0 0;display:grid;place-items:center}
+.module-option input:checked{border-color:var(--accent)}
+.module-option input:checked:after{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.module-option-letter{font:9px var(--mono);color:var(--accent);padding-top:2px}
+.module-option-text{font-size:10px;line-height:1.5;color:#cbd4cb}
+.module-option.option-correct{border-color:rgba(197,239,112,.6);background:rgba(197,239,112,.08)}
+.module-option.option-wrong{border-color:rgba(216,138,122,.65);background:rgba(216,138,122,.07)}
+.module-option input:disabled{opacity:.55}
+.module-feedback{margin:8px 0 0 28px;padding:9px 11px;font-size:10px;line-height:1.55;border-left:2px solid var(--line);color:var(--muted);background:rgba(255,255,255,.025)}
+.module-feedback.is-correct{border-left-color:var(--accent);color:#d9e7ce}
+.module-feedback.is-wrong{border-left-color:#d88a7a;color:#e3c3bb}
+.module-feedback[hidden],.module-result[hidden],.module-next[hidden]{display:none!important}
+.module-quiz-actions,.module-navigation{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.module-quiz-actions{padding-top:16px;border-top:1px solid var(--line)}
+.module-quiz-actions .button{padding:12px 16px}
+.module-quiz-hint{font-size:10px;color:var(--dim)}
+.module-result{margin-top:14px;padding:13px 15px;font-size:11px;line-height:1.55}
+.module-result.passed{border-left:2px solid var(--accent);background:rgba(197,239,112,.08);color:#dce9cf}
+.module-result.retry{border-left:2px solid #d88a7a;background:rgba(216,138,122,.08);color:#e6c6bf}
+.module-result.incomplete{border-left:2px solid #d4b16f;background:rgba(212,177,111,.08);color:#e4d7b8}
+.module-navigation{margin-top:17px}
+.module-navigation .module-back{background:none;border:0;padding:8px 0;cursor:pointer}
+.module-navigation .module-next{padding:11px 15px}
+.module-retry{padding:10px 14px}
+@media(max-width:680px){
+  .hero h1{font-size:clamp(43px,11vw,68px);line-height:.98}
+  .topic-index.topic-step{padding:16px}
+  .topic-index.topic-step strong{font-size:18px}
+  .module-quiz{padding:18px 14px;margin-top:27px}
+  .module-quiz-head{display:block}
+  .module-quiz-count{display:inline-block;margin-top:12px}
+  .module-options{grid-template-columns:1fr}
+  .module-question legend{font-size:12px}
+  .module-option-text{font-size:11px}
+  .module-quiz-actions{align-items:flex-start;flex-direction:column}
+  .module-navigation{align-items:flex-start}
+}
+
+</style>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="На главную">
       <span class="brand-mark"><span></span><span></span><span></span></span>
-      <span class="brand-copy">цифровая<span>безопасность</span></span>
+      <span class="brand-copy">рабочая<span>тетрадь</span></span>
     </a>
     <nav class="main-nav" aria-label="Основная навигация">
       <a href="#course">Темы</a>
@@ -42,14 +101,14 @@
   <main id="top">
     <section class="hero page-wrap">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Учебный путеводитель <span class="eyebrow-dot">•</span> 9 тем</p>
-        <h1>В сети —<br><em>с умом.</em></h1>
-        <p class="hero-lead">Интернет даёт много возможностей. Важно научиться замечать риски, защищать личные данные и не попадать под чужое влияние.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Рабочая тетрадь <span class="eyebrow-dot">•</span> Модуль № 10</p>
+        <h1>Безопасность<br><em>в информационной</em><br>безопасности</h1>
+        <p class="hero-lead">Рабочая тетрадь помогает шаг за шагом изучить безопасность в информационном пространстве: от цифрового следа и паролей до распознавания опасного контента и вербовки.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#course">Перейти к темам <span>↘</span></a>
-          <a class="text-link" href="#test">Сразу к тесту <span>→</span></a>
+          <a class="text-link" href="#test">Как проходить <span>→</span></a>
         </div>
-        <div class="hero-footnote"><span class="live-dot"></span> Материал для самостоятельного изучения</div>
+        <div class="hero-footnote"><span class="live-dot"></span> Изучай тему · проходи проверку · открывай следующую</div>
       </div>
       <div class="hero-art" aria-label="Три шага безопасного поведения в сети">
         <div class="orbit orbit-one"></div>
@@ -71,8 +130,8 @@
       </div>
       <div class="hero-meta">
         <div><strong>09</strong><span>тематических блоков</span></div>
-        <div><strong>24</strong><span>вопроса в итоговом тесте</span></div>
-        <div><strong>01</strong><span>главное правило — думай до клика</span></div>
+        <div><strong>36</strong><span>вопросов в проверках по девяти темам</span></div>
+        <div><strong>01</strong><span>тема открыта за один раз</span></div>
       </div>
     </section>
 
@@ -88,25 +147,19 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span> Маршрут обучения</p>
-          <h2>Девять тем.<br><em>Одна привычка — быть внимательнее.</em></h2>
+          <h2>Девять тем.<br><em>Идём шаг за шагом.</em></h2>
         </div>
-        <p class="section-aside">Проходи темы по порядку или выбери ту, в которой хочешь разобраться подробнее.</p>
+        <p class="section-aside">Открыта только текущая тема. Чтобы перейти дальше, ответь правильно минимум на три вопроса из четырёх.</p>
       </div>
 
-      <div class="topic-index" aria-label="Содержание курса">
-        <a href="#topic-01"><span>01</span><b>Цифровая среда</b><i>↗</i></a>
-        <a href="#topic-02"><span>02</span><b>Риски и угрозы</b><i>↗</i></a>
-        <a href="#topic-03"><span>03</span><b>Личная безопасность</b><i>↗</i></a>
-        <a href="#topic-04"><span>04</span><b>Вредоносные программы</b><i>↗</i></a>
-        <a href="#topic-05"><span>05</span><b>Кибергигиена</b><i>↗</i></a>
-        <a href="#topic-06"><span>06</span><b>Опасный контент</b><i>↗</i></a>
-        <a href="#topic-07"><span>07</span><b>Закон в Интернете</b><i>↗</i></a>
-        <a href="#topic-08"><span>08</span><b>Травля и вербовка</b><i>↗</i></a>
-        <a href="#topic-09"><span>09</span><b>Деструктивные группы</b><i>↗</i></a>
+      <div class="topic-index topic-step" aria-label="Текущий этап рабочей тетради">
+        <span class="topic-step-kicker">ПОЭТАПНОЕ ПРОХОЖДЕНИЕ · РАБОЧАЯ ТЕТРАДЬ</span>
+        <strong>Сейчас открыта тема <span id="activeTopicNumber">01</span> — <span id="activeTopicTitle">Цифровая среда</span></strong>
+        <span id="topicLockMessage">Следующая тема откроется после проверочного теста.</span>
       </div>
 
       <div class="course-progress">
-        <div class="progress-copy"><span>Твой прогресс</span><b><span id="completedCount">0</span> из 9 тем отмечено</b></div>
+        <div class="progress-copy"><span>Твой прогресс</span><b><span id="completedCount">0</span> из 9 тем пройдено</b></div>
         <div class="progress-track"><span id="courseProgress"></span></div>
         <button class="reset-progress" id="resetProgress" type="button">Сбросить отметки</button>
       </div>
@@ -285,7 +338,7 @@
       </div>
     </section>
 
-    <section class="rules-section" id="rules">
+    <section class="rules-section" id="rules" hidden>
       <div class="page-wrap rules-wrap">
         <div class="rules-heading"><p class="eyebrow"><span class="eyebrow-line"></span> На каждый день</p><h2>Короткая памятка.<br><em>Держи под рукой.</em></h2><p>Не нужно запоминать всё сразу. Начни с этих правил — они закрывают большинство ситуаций из материала.</p></div>
         <div class="rules-card">
@@ -302,7 +355,7 @@
       </div>
     </section>
 
-    <section class="quiz-section page-wrap" id="test">
+    <section class="quiz-section page-wrap" id="test" hidden>
       <div class="quiz-intro">
         <p class="eyebrow"><span class="eyebrow-line"></span> Итоговая проверка</p>
         <h2>Что осталось<br><em>в голове?</em></h2>
@@ -322,12 +375,12 @@
       </div>
     </section>
 
-    <section class="closing-section">
+    <section class="closing-section" hidden>
       <div class="page-wrap closing-inner"><div class="closing-symbol"><span>✓</span></div><div><p class="eyebrow"><span class="eyebrow-line"></span> Напоследок</p><h2>Интернет — инструмент.<br><em>Решения принимаешь ты.</em></h2><p>Будь любознательным, проверяй информацию, уважай других и не бойся просить о помощи.</p></div><a class="button button-outline" href="#top">Вернуться наверх <span>↑</span></a></div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy">цифровая<span>безопасность</span></span></a><p>Составлено на основе учебного материала<br>«Модуль № 10. Безопасность в информационном пространстве».</p><span class="footer-year">УЧИСЬ БЫТЬ ВНИМАТЕЛЬНЫМ · 2026</span></div></footer>
+  <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy">рабочая<span>тетрадь</span></span></a><p>Рабочая тетрадь<br>«Безопасность в информационной безопасности» · по материалам модуля № 10.</p><span class="footer-year">РАБОЧАЯ ТЕТРАДЬ · 9 ТЕМ</span></div></footer>
 
   <script>
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -355,36 +408,255 @@ function updateReadingProgress() {
 window.addEventListener('scroll', updateReadingProgress, { passive: true });
 updateReadingProgress();
 
-// Course progress is stored only in this browser.
-const topicChecks = $$('.topic-done');
+const moduleTestData = [{"title":"Цифровая среда","questions":[{"q":"Что такое цифровая среда?","a":["Только соцсети","Пространство взаимодействия с информацией через цифровые устройства и сети","Только компьютерные игры","Только сайты"],"c":1,"e":"Цифровая среда включает устройства, программы, данные и сети."},{"q":"Какой пример показывает интерактивность?","a":["История браузера сохранилась","Смотрю видео из другой страны","Ставлю лайк и пишу комментарий","Компьютер выключен"],"c":2,"e":"Интерактивность — взаимодействие пользователя с информацией."},{"q":"Что относится к положительным возможностям?","a":["Доступ к онлайн-курсам","Кража паролей","Фейковые новости","Травля"],"c":0,"e":"Онлайн-курсы и электронные учебники помогают учиться."},{"q":"Что называют цифровым следом?","a":["Только пароль","Данные о действиях в цифровой среде","Модель смартфона","Список игр"],"c":1,"e":"Цифровой след — данные, остающиеся после действий пользователя."}]},{"title":"Риски и угрозы при использовании Интернета","questions":[{"q":"Какую цель преследует фишинг?","a":["Ускорить устройство","Выманить пароли и личные данные обманом","Восстановить файлы","Обновить антивирус"],"c":1,"e":"Фишинг использует поддельные сайты и сообщения."},{"q":"Что должно насторожить?","a":["Напоминание о расписании","Срочная угроза блокировки и просьба ввести пароль на странном сайте","Обычный вопрос друга","Открытый официальный сайт"],"c":1,"e":"Срочность, странный адрес и просьба подтвердить данные — признаки фишинга."},{"q":"Что лучше сделать при кибербуллинге?","a":["Ответить оскорблением","Удалить доказательства","Сохранить скриншоты, заблокировать обидчика и рассказать взрослому","Опубликовать пароли"],"c":2,"e":"Сохрани доказательства, заблокируй обидчика и обратись за помощью."},{"q":"Что указывает на опасное общение с незнакомцем?","a":["Обсуждает домашнее задание","Просит скрывать переписку и сообщить адрес или прислать фото","Ссылка на учебник","Обсуждает погоду"],"c":1,"e":"Секретность, вопросы о личных данных и просьбы прислать фото — тревожные признаки."}]},{"title":"Безопасное поведение в личном цифровом пространстве","questions":[{"q":"Какие сведения не следует публиковать?","a":["Любимый фильм","Домашний адрес, телефон и геолокацию","Название любимой книги","Общий отзыв о курсе"],"c":1,"e":"Адрес, телефон, место учёбы, документы и геолокация — личные данные."},{"q":"Каким должен быть надёжный пароль?","a":["Один на все сайты","Имя и год рождения","Длинный, сложный и уникальный для каждого сервиса","12345678"],"c":2,"e":"Используй длинные уникальные пароли с буквами разного регистра, цифрами и символами."},{"q":"Друг просит переслать код из СМС. Что делать?","a":["Отправить, ведь это друг","Не отправлять и связаться с ним лично или другим каналом","Опубликовать код","Отправить, если текст без ошибок"],"c":1,"e":"Аккаунт друга мог быть взломан. Код нельзя сообщать никому."},{"q":"Как поступить с подозрительной ссылкой?","a":["Открыть сразу","Ввести пароль для проверки","Не переходить и проверить информацию через официальный сайт","Переслать знакомым"],"c":2,"e":"Не вводи данные по подозрительной ссылке; проверь сайт самостоятельно."}]},{"title":"Вредоносные программы и приложения","questions":[{"q":"Чем вирус отличается от сетевого червя?","a":["Вирус прикрепляется к файлам, а червь распространяется самостоятельно по сети","Вирус безопасен","Червь запускается только после открытия документа","Различий нет"],"c":0,"e":"Вирусу нужен заражённый файл, а червь копирует себя по сети самостоятельно."},{"q":"Как маскируется троян?","a":["Под полезное приложение или игру","Под гарантированное обновление производителя","Под бумажный документ","Под настройку экрана"],"c":0,"e":"Троян выглядит как полезная программа, но выполняет скрытые действия."},{"q":"Что делает программа-вымогатель?","a":["Сортирует фото","Шифрует файлы и требует деньги за расшифровку","Ускоряет Интернет","Создаёт резервные копии"],"c":1,"e":"Вымогатель блокирует доступ к файлам шифрованием и требует выкуп."},{"q":"Как избежать установки вредоносного приложения?","a":["Скачать взломанную игру","Отключить обновления","Устанавливать приложения из проверенных источников","Открывать все APK из чатов"],"c":2,"e":"Скачивай приложения из официальных магазинов и не устанавливай взломанные версии."}]},{"title":"Правила кибергигиены","questions":[{"q":"Что такое двухфакторная аутентификация?","a":["Вход только по имени","Пароль плюс дополнительное подтверждение, например код","Один пароль на двух сайтах","Смена обоев"],"c":1,"e":"При 2FA к паролю добавляется второй этап подтверждения."},{"q":"Почему для сайтов нужны разные пароли?","a":["Чтобы их было сложнее вводить","Если один украдут, остальные аккаунты не окажутся автоматически под угрозой","Так требует браузер","Чтобы пароль можно было публиковать"],"c":1,"e":"Уникальные пароли ограничивают последствия утечки."},{"q":"Как следует устанавливать приложения?","a":["Из официальных или проверенных источников","Из любых ссылок в личных сообщениях","Из взломанных сборок","От неизвестных пользователей"],"c":0,"e":"Используй официальные магазины приложений и обновляй программы."},{"q":"Чего избегать в открытом Wi-Fi без пароля?","a":["Чтения общей статьи","Просмотра погоды","Входа в интернет-банк с вводом пароля","Отключения экрана"],"c":2,"e":"Для важных действий используй защищённую сеть или мобильный Интернет."}]},{"title":"Опасный и запрещённый контент","questions":[{"q":"Что угрожает жизни и здоровью?","a":["Инструкция по уходу за растениями","Опасный челлендж, который может привести к травме","Видео по математике","Расписание уроков"],"c":1,"e":"Опасные челленджи могут привести к травмам или другим тяжёлым последствиям."},{"q":"Какой признак в подаче материала настораживает?","a":["Кричащий заголовок с агрессивными словами и обещанием шокирующих подробностей","Наличие даты публикации","Ссылка на автора","Спокойное объяснение"],"c":0,"e":"Капслок, агрессивные слова и несоответствие заголовка содержанию могут быть тревожными сигналами."},{"q":"Какой вопрос помогает оценить опасный контент?","a":["Сколько лайков?","Что мне предлагают сделать после просмотра?","Какого цвета аватарка?","Сколько секунд видео?"],"c":1,"e":"Оцени, к чему подталкивает публикация."},{"q":"Что делать, если увидел пугающий или подозрительный контент?","a":["Продолжить просмотр","Выполнить задание","Прекратить просмотр, рассказать доверенному взрослому и пожаловаться","Переслать друзьям"],"c":2,"e":"Закрой страницу, обратись к взрослому и используй кнопку «Пожаловаться»."}]},{"title":"Противоправные действия в Интернете","questions":[{"q":"Что называют противоправным действием?","a":["Любое действие в Интернете","Поступок, который нарушает закон","Просмотр новостей","Общение в чате"],"c":1,"e":"Противоправные действия — поступки, нарушающие закон."},{"q":"Что такое клевета?","a":["Распространение заведомо ложной информации, порочащей репутацию","Любое несогласие","Обмен фото с согласия","Сложный пароль"],"c":0,"e":"Клевета — распространение заведомо ложной информации, порочащей репутацию."},{"q":"Что относится к нарушению приватности?","a":["Публикация чужого фото или адреса без согласия","Чтение открытой статьи","Просмотр своего профиля","Ссылка на учебник"],"c":0,"e":"Не публикуй чужие фото и персональные данные без согласия, не читай чужую переписку."},{"q":"Что сделать, если столкнулся с противоправными действиями?","a":["Ответить угрозами","Сохранить доказательства, заблокировать нарушителя и обратиться за помощью","Удалить переписку","Опубликовать данные нарушителя"],"c":1,"e":"Не отвечай агрессией, сохрани доказательства, заблокируй и сообщи взрослым."}]},{"title":"Кибербуллинг и вербовка","questions":[{"q":"Что такое кибербуллинг?","a":["Травля, запугивание и унижение с использованием цифровых технологий","Обсуждение уроков","Реклама","Забытый пароль"],"c":0,"e":"Кибербуллинг — травля через соцсети, мессенджеры, игры и другие цифровые каналы."},{"q":"Какой порядок действий рекомендуется при травле?","a":["Ответить агрессией и удалить сообщения","Сохранить скриншоты, заблокировать и пожаловаться, рассказать взрослому","Опубликовать данные обидчика","Удалить аккаунт и молчать"],"c":1,"e":"Не отвечай агрессией, сохрани доказательства, блокируй и обращайся за помощью."},{"q":"Что может быть признаком вербовки?","a":["Обсуждение школьного задания","Обещание быстрых денег за простую работу с просьбой хранить секрет","Открытый кружок робототехники","Совместная домашняя работа"],"c":1,"e":"Быстрые деньги, секретность и постепенное усложнение поручений — признаки вербовки."},{"q":"Незнакомец просит сфотографировать здание за деньги и никому не рассказывать. Что делать?","a":["Согласиться, если сумма большая","Отказаться, сохранить переписку и рассказать взрослому","Попросить больше денег","Отправить документы"],"c":1,"e":"Не выполняй странные просьбы незнакомцев; прекрати общение и покажи переписку взрослому."}]},{"title":"Деструктивные течения в Интернете","questions":[{"q":"Что называют деструктивными течениями?","a":["Любые сообщества по интересам","Группы и идеологии, вредящие человеку или обществу и вовлекающие в опасную деятельность","Только игровые сообщества","Образовательные платформы"],"c":1,"e":"Деструктивные течения наносят вред человеку или обществу и могут втягивать участников в опасные действия."},{"q":"Какой набор признаков указывает на деструктивное сообщество?","a":["Открытый обмен учебными материалами","Изоляция от близких, тайные задания, давление и запрет на вопросы","Совместная подготовка к экзамену","Обсуждение книг"],"c":1,"e":"Признаки включают изоляцию, давление, тайные поручения и запрет на критику."},{"q":"Какие последствия возможны при вовлечении?","a":["Только потеря времени","Психологический вред, риск для здоровья, потеря денег и правовые последствия","Гарантированное улучшение успеваемости","Только изменение профиля"],"c":1,"e":"В тетради перечислены психологический вред, риски для жизни и здоровья, финансовые потери и правовые последствия."},{"q":"Что делать при столкновении с опасным сообществом?","a":["Спорить с вербовщиком и выполнять задания","Выйти из чата, заблокировать отправителя, сохранить доказательства, рассказать взрослому и пожаловаться","Скрыть переписку от семьи","Переслать задания друзьям"],"c":1,"e":"Выйди из чата, заблокируй контакт, сохрани скриншоты, обратись к взрослому и сообщи о сообществе."}]}];
+const moduleTests = moduleTestData;
+const moduleArticles = $$('.topics-list .topic');
 const completedCount = $('#completedCount');
 const courseProgress = $('#courseProgress');
-const progressKey = 'digital-safety-topics-v1';
-function readCompleted() {
-  try { return JSON.parse(localStorage.getItem(progressKey) || '[]'); }
-  catch { return []; }
+const activeTopicNumber = $('#activeTopicNumber');
+const activeTopicTitle = $('#activeTopicTitle');
+const topicLockMessage = $('#topicLockMessage');
+const progressKey = 'workbook-info-security-progress-v1';
+const workbookState = { completed: [], active: 0 };
+try {
+  const saved = JSON.parse(localStorage.getItem(progressKey) || '{}');
+  if (Array.isArray(saved.completed)) workbookState.completed = saved.completed.filter(n => Number.isInteger(n) && n >= 0 && n < moduleArticles.length);
+  if (Number.isInteger(saved.active)) workbookState.active = saved.active;
+} catch {}
+function saveWorkbookState() {
+  try { localStorage.setItem(progressKey, JSON.stringify(workbookState)); } catch {}
 }
-function writeCompleted(ids) {
-  try { localStorage.setItem(progressKey, JSON.stringify(ids)); } catch { /* local storage may be disabled */ }
+function completedSequentially() {
+  let count = 0;
+  while (workbookState.completed.includes(count)) count++;
+  return count;
 }
-function updateCourseProgress() {
-  const count = topicChecks.filter(item => item.checked).length;
+function updateWorkbookProgress() {
+  const count = completedSequentially();
   completedCount.textContent = count;
-  courseProgress.style.width = `${(count / topicChecks.length) * 100}%`;
-  writeCompleted(topicChecks.filter(item => item.checked).map(item => item.dataset.topic));
+  courseProgress.style.width = String((count / moduleArticles.length) * 100) + '%';
+  const active = moduleArticles[workbookState.active];
+  activeTopicNumber.textContent = String(Math.min(workbookState.active + 1, moduleArticles.length)).padStart(2, '0');
+  activeTopicTitle.textContent = active ? $('h3', active).textContent : 'Рабочая тетрадь завершена';
+  topicLockMessage.textContent = count === moduleArticles.length ? 'Все темы пройдены. Открыты памятка и итоговый тест.' : 'Следующая тема откроется после результата не ниже 3 из 4.';
+  moduleArticles.forEach((article, index) => {
+    article.hidden = index !== workbookState.active;
+    const status = $('.topic-status', article);
+    if (status) status.textContent = workbookState.completed.includes(index) ? 'ТЕСТ ПРОЙДЕН' : 'ПРОВЕРКА НЕ ПРОЙДЕНА';
+  });
+  const allDone = count === moduleArticles.length;
+  $('.rules-section').hidden = !allDone;
+  $('.quiz-section').hidden = !allDone;
+  $('.closing-section').hidden = !allDone;
+  const nav = $('.main-nav');
+  if (nav) $$('a', nav).forEach((link, index) => {
+    if (index > 0) {
+      link.setAttribute('aria-disabled', String(!allDone));
+      link.style.opacity = allDone ? '' : '.45';
+      link.style.pointerEvents = allDone ? '' : 'none';
+    }
+  });
+  saveWorkbookState();
 }
-const completed = readCompleted();
-topicChecks.forEach(item => {
-  item.checked = completed.includes(item.dataset.topic);
-  item.addEventListener('change', updateCourseProgress);
+function activateModule(index) {
+  const unlocked = completedSequentially();
+  if (index < 0 || index > unlocked || index >= moduleArticles.length) return;
+  workbookState.active = index;
+  updateWorkbookProgress();
+  window.scrollTo({ top: $('#course').offsetTop - 78, behavior: 'smooth' });
+}
+function makeModuleQuiz(article, index) {
+  const config = moduleTests[index];
+  const box = document.createElement('section');
+  box.className = 'module-quiz';
+  box.setAttribute('aria-label', 'Проверочный тест: тема ' + (index + 1));
+  const top = document.createElement('div');
+  top.className = 'module-quiz-head';
+  const heading = document.createElement('div');
+  const kicker = document.createElement('span');
+  kicker.className = 'mini-label';
+  kicker.textContent = 'ПРОВЕРКА ПО ТЕМЕ ' + String(index + 1).padStart(2, '0');
+  const title = document.createElement('h4');
+  title.textContent = 'Проверь, как усвоен материал';
+  const intro = document.createElement('p');
+  intro.textContent = 'Ответь на 4 вопроса. Для открытия следующей темы нужно правильно ответить минимум на 3.';
+  heading.append(kicker, title, intro);
+  const mark = document.createElement('span');
+  mark.className = 'module-quiz-count';
+  mark.textContent = '04 ВОПРОСА';
+  top.append(heading, mark);
+  box.appendChild(top);
+  const form = document.createElement('form');
+  form.className = 'module-quiz-form';
+  form.noValidate = true;
+  config.questions.forEach((question, qIndex) => {
+    const field = document.createElement('fieldset');
+    field.className = 'module-question';
+    const legend = document.createElement('legend');
+    const number = document.createElement('span');
+    number.className = 'mq-number';
+    number.textContent = String(qIndex + 1).padStart(2, '0');
+    const prompt = document.createElement('span');
+    prompt.textContent = question.q;
+    legend.append(number, prompt);
+    field.appendChild(legend);
+    const options = document.createElement('div');
+    options.className = 'module-options';
+    question.a.forEach((answer, answerIndex) => {
+      const label = document.createElement('label');
+      label.className = 'module-option';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'module-' + index + '-question-' + qIndex;
+      input.value = String(answerIndex);
+      const letter = document.createElement('span');
+      letter.className = 'module-option-letter';
+      letter.textContent = 'АБВГ'[answerIndex];
+      const textNode = document.createElement('span');
+      textNode.className = 'module-option-text';
+      textNode.textContent = answer;
+      label.append(input, letter, textNode);
+      options.appendChild(label);
+    });
+    field.appendChild(options);
+    const feedback = document.createElement('div');
+    feedback.className = 'module-feedback';
+    feedback.hidden = true;
+    field.appendChild(feedback);
+    form.appendChild(field);
+  });
+  const actions = document.createElement('div');
+  actions.className = 'module-quiz-actions';
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.className = 'button button-primary';
+  submit.textContent = 'Проверить ответы →';
+  const hint = document.createElement('span');
+  hint.className = 'module-quiz-hint';
+  hint.textContent = 'Если нужно, можно повторить проверку.';
+  actions.append(submit, hint);
+  form.appendChild(actions);
+  const result = document.createElement('div');
+  result.className = 'module-result';
+  result.hidden = true;
+  form.appendChild(result);
+  box.appendChild(form);
+  const nav = document.createElement('div');
+  nav.className = 'module-navigation';
+  if (index > 0) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'text-link module-back';
+    back.textContent = '← Предыдущая тема';
+    back.addEventListener('click', () => activateModule(index - 1));
+    nav.appendChild(back);
+  }
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'button button-outline module-next';
+  next.hidden = true;
+  next.textContent = index === moduleArticles.length - 1 ? 'К памятке и итоговому тесту →' : 'Следующая тема →';
+  next.addEventListener('click', () => {
+    if (!workbookState.completed.includes(index)) return;
+    if (index < moduleArticles.length - 1) activateModule(index + 1);
+    else {
+      updateWorkbookProgress();
+      $('.rules-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  nav.appendChild(next);
+  box.appendChild(nav);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = $$('.module-question', form);
+    const chosen = fields.map(field => $('input:checked', field));
+    if (chosen.some(value => !value)) {
+      result.hidden = false;
+      result.className = 'module-result incomplete';
+      result.textContent = 'Ответь на все четыре вопроса, чтобы проверить результат.';
+      return;
+    }
+    let score = 0;
+    fields.forEach((field, qIndex) => {
+      const question = config.questions[qIndex];
+      const selected = Number(chosen[qIndex].value);
+      const correct = selected === question.c;
+      if (correct) score++;
+      const feedback = $('.module-feedback', field);
+      feedback.hidden = false;
+      feedback.className = 'module-feedback ' + (correct ? 'is-correct' : 'is-wrong');
+      feedback.textContent = correct ? 'Верно. ' + question.e : 'Правильный ответ: ' + 'АБВГ'[question.c] + '. ' + question.e;
+      $$('input', field).forEach(input => { input.disabled = true; });
+      $$('.module-option', field).forEach((label, optionIndex) => {
+        if (optionIndex === question.c) label.classList.add('option-correct');
+        if (optionIndex === selected && !correct) label.classList.add('option-wrong');
+      });
+    });
+    result.hidden = false;
+    if (score >= 3) {
+      if (!workbookState.completed.includes(index)) workbookState.completed.push(index);
+      result.className = 'module-result passed';
+      result.textContent = 'Результат: ' + score + ' из 4. Проверка пройдена — следующая тема открыта.';
+      submit.hidden = true;
+      hint.textContent = 'Хорошо! Продолжай по порядку.';
+      next.hidden = false;
+      updateWorkbookProgress();
+    } else {
+      result.className = 'module-result retry';
+      result.textContent = 'Результат: ' + score + ' из 4. Для перехода нужно минимум 3 правильных ответа. Посмотри пояснения и попробуй ещё раз.';
+      submit.hidden = true;
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'button button-outline module-retry';
+      retry.textContent = 'Повторить проверку ↻';
+      retry.addEventListener('click', () => {
+        form.reset();
+        fields.forEach(field => {
+          const feedback = $('.module-feedback', field);
+          feedback.hidden = true;
+          feedback.className = 'module-feedback';
+          $$('input', field).forEach(input => { input.disabled = false; });
+          $$('.module-option', field).forEach(label => label.classList.remove('option-correct', 'option-wrong'));
+        });
+        result.hidden = true;
+        submit.hidden = false;
+        retry.remove();
+      });
+      actions.appendChild(retry);
+    }
+  });
+  if (workbookState.completed.includes(index)) {
+    form.querySelectorAll('input').forEach(input => { input.disabled = true; });
+    const passed = document.createElement('div');
+    passed.className = 'module-result passed';
+    passed.textContent = 'Эту проверку ты уже прошёл. Можешь повторить материал или перейти дальше.';
+    result.replaceWith(passed);
+    submit.hidden = true;
+    hint.textContent = 'Результат сохранён в этом браузере.';
+    next.hidden = false;
+  }
+  $('.topic-body', article).appendChild(box);
+}
+moduleArticles.forEach((article, index) => {
+  const label = $('.done-label', article);
+  if (label) {
+    const status = document.createElement('span');
+    status.className = 'topic-status';
+    status.textContent = 'ПРОВЕРКА НЕ ПРОЙДЕНА';
+    label.replaceWith(status);
+  }
+  makeModuleQuiz(article, index);
 });
-updateCourseProgress();
+const completedBefore = completedSequentially();
+workbookState.active = Math.max(0, Math.min(workbookState.active, completedBefore, moduleArticles.length - 1));
+updateWorkbookProgress();
 $('#resetProgress').addEventListener('click', () => {
-  topicChecks.forEach(item => { item.checked = false; });
-  updateCourseProgress();
-});
-
-// Hygiene checklist
+  if (!confirm('Сбросить весь прогресс рабочей тетради и начать с первой темы?')) return;
+  workbookState.completed = [];
+  workbookState.active = 0;
+  saveWorkbookState();
+  location.reload();
+});// Hygiene checklist
 const hygieneItems = $$('.hygiene-item');
 const hygieneCount = $('#hygieneCount');
 const hygieneKey = 'digital-safety-hygiene-v1';
